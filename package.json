@@ -1,0 +1,69 @@
+{
+  "name": "crsie-autodm",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CRSIE AutoDM — Free and Open-Source Instagram Automation platform built by Ramesh (CRSIE Tech) for the Cloudflare Free Tier.",
+  "homepage": "https://crsie.com/",
+  "author": {
+    "name": "Ramesh",
+    "url": "https://crsie.com/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/crsietech/crsie-autodm.git"
+  },
+  "bugs": {
+    "url": "https://github.com/crsietech/crsie-autodm/issues"
+  },
+  "keywords": [
+    "instagram",
+    "comment-to-dm",
+    "automation",
+    "cloudflare-workers",
+    "cloudflare-d1",
+    "crsie-tech",
+    "manychat-alternative"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "dev:worker": "wrangler dev",
+    "build": "vite build",
+    "preview": "vite build && wrangler dev",
+    "deploy": "npm run db:migrate:remote && wrangler deploy",
+    "deploy:prod": "vite build && npm run db:migrate:prod && wrangler deploy --config wrangler.production.toml",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src tests",
+    "test": "vitest run",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local",
+    "db:migrate:remote": "wrangler d1 migrations apply DB --remote",
+    "db:migrate:prod": "wrangler d1 migrations apply DB --remote --config wrangler.production.toml"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.45.4",
+    "hono": "^4.7.6",
+    "lucide-react": "^0.487.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250408.0",
+    "@eslint/js": "^10.0.1",
+    "@tailwindcss/vite": "^4.1.3",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.3.4",
+    "drizzle-kit": "^0.31.11",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "tailwindcss": "^4.1.3",
+    "typescript": "^5.8.2",
+    "typescript-eslint": "^8.79.0",
+    "vite": "^6.2.5",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.10.0"
+  }
+}

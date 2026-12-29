@@ -1,0 +1,53 @@
+# Template Wrangler configuration for independent CRSIE AutoDM deployments.
+# `wrangler.toml` already omits private IDs for one-click "Deploy to Cloudflare"
+# auto-provisioning, or you can copy this file and add your own resource IDs.
+
+name = "crsie-autodm"
+main = "src/worker/index.ts"
+compatibility_date = "2026-12-21"
+workers_dev = true
+
+[assets]
+directory = "./dist/client"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*", "/r/*"]
+
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+
+[observability.traces]
+enabled = true
+head_sampling_rate = 0.1
+
+[vars]
+APP_NAME = "CRSIE AutoDM"
+META_GRAPH_API_VERSION = "v25.0"
+DEFAULT_POLL_INTERVAL_MINUTES = "30"
+DAILY_DM_SAFETY_LIMIT = "500"
+HOURLY_DM_SAFETY_LIMIT = "150"
+DAILY_API_CALL_LIMIT = "2000"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "crsie-autodm-db"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "drizzle/migrations"
+
+[[kv_namespaces]]
+binding = "CACHE_KV"
+id = "00000000000000000000000000000000"
+
+[[queues.producers]]
+binding = "DM_QUEUE"
+queue = "crsie-autodm-jobs"
+
+[[queues.consumers]]
+queue = "crsie-autodm-jobs"
+max_batch_size = 10
+max_batch_timeout = 5
+max_retries = 3
+
+[triggers]
+crons = ["*/15 * * * *"]

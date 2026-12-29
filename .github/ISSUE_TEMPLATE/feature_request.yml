@@ -1,0 +1,19 @@
+name: Feature Request
+description: Suggest an improvement or new automation capability for CRSIE AutoDM
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Use case / Problem
+      description: What workflow or operational problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe how this should work while remaining compatible with Cloudflare Free Tier and official Meta Graph APIs.
+    validations:
+      required: true

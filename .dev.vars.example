@@ -1,0 +1,27 @@
+# Copy to .dev.vars for local `wrangler dev` testing (never commit .dev.vars).
+# For production, set these securely via `npx wrangler secret put <NAME>` or Cloudflare Dashboard.
+
+# 64-character hex string (32 bytes) for AES-256-GCM encryption of Instagram tokens
+# Generate with: node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+ENCRYPTION_KEY=0000000000000000000000000000000000000000000000000000000000000000
+
+# Random 32+ char secret for HMAC signing of OAuth state and session tokens
+SESSION_SECRET=replace-with-a-long-random-secret-at-least-32-chars
+
+# Public base URL of your Worker / Pages deployment (no trailing slash)
+APP_URL=http://127.0.0.1:8787
+
+# Meta / Instagram App credentials
+# Option A: Instagram API with Instagram Login (graph.instagram.com)
+INSTAGRAM_APP_ID=your_instagram_app_id
+INSTAGRAM_APP_SECRET=your_instagram_app_secret
+
+# Option B: Instagram API (Unified Login) via Facebook Login for Business (graph.facebook.com)
+FACEBOOK_APP_ID=your_meta_app_id
+FACEBOOK_CONFIG_ID=your_unified_login_configuration_id
+
+# Meta App Secret used to validate X-Hub-Signature-256 on incoming webhooks (and Unified Login exchange)
+FACEBOOK_APP_SECRET=your_meta_app_secret
+
+# Random verify token you enter in Meta App Dashboard -> Webhooks -> Verify Token
+WEBHOOK_VERIFY_TOKEN=replace-with-webhook-verify-token

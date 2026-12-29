@@ -1,0 +1,26 @@
+# Dependencies & build
+node_modules/
+dist/
+.wrangler/
+
+# Secrets, local databases, backups & private production configs
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+wrangler.production.toml
+wrangler.*.local.toml
+*.db
+*.sqlite
+*.sqlite3
+*.sql.bak
+backups/
+npm-audit*.json
+
+# Logs, coverage & OS artifacts
+coverage/
+*.log
+.DS_Store
+Thumbs.db

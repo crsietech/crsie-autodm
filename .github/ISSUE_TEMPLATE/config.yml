@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability Disclosure
+    url: https://github.com/crsietech/crsie-autodm/security/advisories/new
+    about: Please report security vulnerabilities privately rather than opening a public issue.
+  - name: CRSIE Tech Official Website
+    url: https://crsie.com/
+    about: Visit CRSIE Tech for documentation and updates.

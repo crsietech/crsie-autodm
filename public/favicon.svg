@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="crsieGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366f1" />
+      <stop offset="50%" stop-color="#8b5cf6" />
+      <stop offset="100%" stop-color="#d946ef" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#crsieGrad)" />
+  <path
+    d="M21 24.5C21 20.9101 23.9101 18 27.5 18H36.5C40.0899 18 43 20.9101 43 24.5V34.5C43 38.0899 40.0899 41 36.5 41H30L22.5 46.5V40.2C21.56 39.03 21 37.54 21 35.9V24.5Z"
+    stroke="#ffffff"
+    stroke-width="3.2"
+    stroke-linejoin="round"
+  />
+  <circle cx="28" cy="29.5" r="2.2" fill="#ffffff" />
+  <circle cx="36" cy="29.5" r="2.2" fill="#ffffff" />
+</svg>

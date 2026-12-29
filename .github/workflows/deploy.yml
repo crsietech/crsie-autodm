@@ -1,0 +1,66 @@
+name: Manual Production Deployment
+
+# Production deployments NEVER run automatically on push or pull_request.
+# Configure GitHub Environment "production" with required manual reviewers
+# and store operator secrets inside that protected environment only.
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_deploy:
+        description: "Type DEPLOY to confirm manual production rollout"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  deploy-production:
+    name: Manual Production Rollout
+    if: github.event_name == 'workflow_dispatch' && inputs.confirm_deploy == 'DEPLOY'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install, verify, and build
+        run: |
+          npm ci
+          npm run typecheck
+          npm run lint
+          npm test
+          npm run build
+
+      - name: Deploy with private production resource IDs (if configured)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          D1_DATABASE_ID: ${{ secrets.PROD_D1_DATABASE_ID }}
+          KV_NAMESPACE_ID: ${{ secrets.PROD_KV_NAMESPACE_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$D1_DATABASE_ID" ] || [ -z "$KV_NAMESPACE_ID" ]; then
+            echo "Missing required production environment secrets."
+            exit 1
+          fi
+          node -e '
+            const fs = require("fs");
+            let toml = fs.readFileSync("wrangler.toml", "utf8");
+            toml = toml.replace(
+              "[[d1_databases]]",
+              "[[d1_databases]]\ndatabase_id = \"" + process.env.D1_DATABASE_ID + "\""
+            ).replace(
+              "[[kv_namespaces]]",
+              "[[kv_namespaces]]\nid = \"" + process.env.KV_NAMESPACE_ID + "\""
+            );
+            fs.writeFileSync("wrangler.production.toml", toml);
+          '
+          npx wrangler d1 migrations apply DB --remote --config wrangler.production.toml
+          npx wrangler deploy --config wrangler.production.toml
+          rm -f wrangler.production.toml

@@ -1,0 +1,16 @@
+title = "CRSIE AutoDM Gitleaks Configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allow synthetic placeholder test keys/tokens inside unit tests and example templates only"
+paths = [
+  '''^\.dev\.vars\.example$''',
+]
+regexes = [
+  '''IGAA_test_long_lived_token_12345''',
+  '''IGAA_SECRET_TOKEN_SHOULD_NEVER_LEAK''',
+  '''0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef''',
+  '''ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff''',
+]
